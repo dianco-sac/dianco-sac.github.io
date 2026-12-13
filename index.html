@@ -301,6 +301,17 @@
             }
         }
     </style>
+    <style>
+        /* Ajuste celular: que los títulos no se salgan del recuadro */
+        @media (max-width: 600px) {
+            .title-serif { font-size: 1.8rem !important; overflow-wrap: break-word; }
+            .cta-section > div { min-width: 0 !important; max-width: 100%; }
+            .cta-section .btn { white-space: normal; text-align: center; }
+        }
+        @media (max-width: 380px) {
+            .title-serif { font-size: 1.55rem !important; }
+        }
+    </style>
 </head>
 <body>
 
