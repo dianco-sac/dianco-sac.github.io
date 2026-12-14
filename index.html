@@ -312,6 +312,31 @@
             .title-serif { font-size: 1.55rem !important; }
         }
     </style>
+
+<style>
+/* ---- Propuesta 1: aprovechar pantallas grandes ---- */
+@media (min-width: 1101px) {
+  section { width: min(1240px, 86vw); }
+  .home-hero { width: min(1360px, 88vw); }
+  header.navbar { padding-left: calc((100vw - min(1360px, 88vw)) / 2); padding-right: calc((100vw - min(1360px, 88vw)) / 2); }
+}
+/* ---- Propuesta 3: títulos fluidos en celular ---- */
+@media (max-width: 600px) { .title-serif br { display: none; } }
+</style>
+<style>
+/* ---- Propuesta 2a: menú hamburguesa en celular ---- */
+.menu-btn { display: none; }
+@media (max-width: 900px) {
+  header.navbar { flex-direction: row !important; flex-wrap: wrap; align-items: center !important; }
+  .menu-btn { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; border: 1px solid #c9ccc8; background: transparent; cursor: pointer; padding: 0 11px; }
+  .menu-btn span { display: block; height: 2px; background: var(--navy-blue); }
+  nav { display: none; width: 100%; }
+  header.navbar.open nav { display: block; }
+  nav ul { flex-direction: column; gap: 0 !important; }
+  nav li { border-top: 1px solid #d3d8d5; }
+  nav a { display: block; padding: 14px 4px; font-size: 0.85rem !important; }
+}
+</style>
 </head>
 <body>
 
@@ -320,6 +345,7 @@
         <a href="/" class="logo-container">
             <img src="logo-dianco.png" alt="Logo DIANCO">
         </a>
+        <button class="menu-btn" aria-label="Abrir menú" onclick="this.parentNode.classList.toggle('open')"><span></span><span></span><span></span></button>
         <nav>
             <ul>
                 <li><a href="/">Inicio</a></li>
@@ -332,7 +358,7 @@
 
     <!-- PANTALLA 1: INICIO -->
     <section class="section-navy home-hero">
-        <h1 class="title-serif">HACEMOS REALIDAD LO QUE<br>TANTO TE COSTÓ LOGRAR</h1>
+        <h1 class="title-serif">HACEMOS REALIDAD LO QUE <br>TANTO TE COSTÓ LOGRAR</h1>
         <p class="subtitle">DIANCO S.A.C. — Tradición íntegra, innovación con ética.</p>
         
         <!-- CAMBIAR IMAGEN: reemplaza esta URL por otra imagen de portada. -->
@@ -345,7 +371,7 @@
     <section>
         <!-- CAMBIAR TEXTO: cambia el título o la descripción de esta sección. -->
         <p style="font-size: 0.75rem; font-weight: 700; color: var(--text-gray); margin-bottom: 15px; letter-spacing: 1px; text-transform: uppercase;">Sobre nosotros</p>
-        <h2 class="title-serif" style="font-size: 2.5rem;">HACERLO BIEN<br>ES NUESTRO TRABAJO</h2>
+        <h2 class="title-serif" style="font-size: 2.5rem;">HACERLO BIEN <br>ES NUESTRO TRABAJO</h2>
         <p class="subtitle">DIANCO S.A.C. nace con la convicción de combinar el rigor de la ingeniería tradicional con innovación tecnológica, entregando proyectos seguros, transparentes y eficientes.</p>
 
         <div class="grid-3">
@@ -371,7 +397,7 @@
     <section class="section-navy cta-section">
         <div style="flex: 1; min-width: 300px;">
             <p style="font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 15px; text-transform: uppercase;">Iniciemos una conversación</p>
-            <h2 class="title-serif" style="font-size: 2.8rem; margin-bottom: 0; color: white;">UN BUEN PROYECTO<br>COMIENZA CON UNA<br>CONVERSACIÓN PRECISA.</h2>
+            <h2 class="title-serif" style="font-size: 2.8rem; margin-bottom: 0; color: white;">UN BUEN PROYECTO <br>COMIENZA CON UNA <br>CONVERSACIÓN PRECISA.</h2>
         </div>
         <div style="flex: 0 0 auto;">
             <a href="mailto:dianco.oficial@gmail.com?subject=Consulta%20sobre%20nuevo%20proyecto" class="btn">HABLEMOS DE TU PROYECTO ↗</a>

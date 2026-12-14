@@ -271,6 +271,31 @@
             .title-serif { font-size: 1.55rem !important; }
         }
     </style>
+
+<style>
+/* ---- Propuesta 1: aprovechar pantallas grandes ---- */
+@media (min-width: 1101px) {
+  section { width: min(1240px, 86vw); }
+  .home-hero { width: min(1360px, 88vw); }
+  header.navbar { padding-left: calc((100vw - min(1360px, 88vw)) / 2); padding-right: calc((100vw - min(1360px, 88vw)) / 2); }
+}
+/* ---- Propuesta 3: títulos fluidos en celular ---- */
+@media (max-width: 600px) { .title-serif br { display: none; } }
+</style>
+<style>
+/* ---- Propuesta 2a: menú hamburguesa en celular ---- */
+.menu-btn { display: none; }
+@media (max-width: 900px) {
+  header.navbar { flex-direction: row !important; flex-wrap: wrap; align-items: center !important; }
+  .menu-btn { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; border: 1px solid #c9ccc8; background: transparent; cursor: pointer; padding: 0 11px; }
+  .menu-btn span { display: block; height: 2px; background: var(--navy-blue); }
+  nav { display: none; width: 100%; }
+  header.navbar.open nav { display: block; }
+  nav ul { flex-direction: column; gap: 0 !important; }
+  nav li { border-top: 1px solid #d3d8d5; }
+  nav a { display: block; padding: 14px 4px; font-size: 0.85rem !important; }
+}
+</style>
 </head>
 <body>
 
@@ -279,6 +304,7 @@
         <a href="/" class="logo-container">
             <img src="logo-dianco.png" alt="Logo DIANCO">
         </a>
+        <button class="menu-btn" aria-label="Abrir menú" onclick="this.parentNode.classList.toggle('open')"><span></span><span></span><span></span></button>
         <nav>
             <ul>
                 <li><a href="/">Inicio</a></li>
@@ -294,10 +320,10 @@
         <!-- CAMBIAR TEXTO: cambia el número, el título y el párrafo de este bloque. -->
         <p style="font-size: 0.8rem; letter-spacing: 1px; margin-bottom: 10px;">03 / CONTACTO</p>
         <h2 class="title-serif">
-            ASEGUREMOS EL RUMBO DE TU<br>
+            ASEGUREMOS EL RUMBO DE TU <br>
             PROYECTO DESDE EL PRIMER DÍA
         </h2>
-        <p class="subtitle" style="color: #ccc;">Escríbenos con una idea inicial, una consulta técnica o un proyecto en ejecución.<br>Nuestro primer paso es diagnosticar exactamente qué necesitas resolver.</p>
+        <p class="subtitle" style="color: #ccc;">Escríbenos con una idea inicial, una consulta técnica o un proyecto en ejecución. <br>Nuestro primer paso es diagnosticar exactamente qué necesitas resolver.</p>
         
         <!-- CAMBIAR CORREO: cambia la dirección después de mailto: para tu correo real. -->
         <a href="mailto:dianco.oficial@gmail.com?subject=Consulta%20Técnica%20-%20DIANCO" class="btn">ESCRIBIR AHORA ↗</a>
