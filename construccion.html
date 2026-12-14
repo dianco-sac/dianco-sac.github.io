@@ -277,8 +277,7 @@
 /* ---- Propuesta 1: aprovechar pantallas grandes ---- */
 @media (min-width: 1101px) {
   section { width: min(1240px, 86vw); }
-  .home-hero { width: min(1360px, 88vw); }
-  header.navbar { padding-left: calc((100vw - min(1360px, 88vw)) / 2); padding-right: calc((100vw - min(1360px, 88vw)) / 2); }
+  .home-hero, body > section:first-of-type { width: min(1360px, 88vw); }
 }
 /* ---- Propuesta 3: títulos fluidos en celular ---- */
 @media (max-width: 600px) { .title-serif br { display: none; } }
